@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  background-color: #ffffff;
+  color: #0d0d0d;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+textarea::placeholder {
+  color: #8f8f8f;
+}
+
+.message-content {
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.message-content p {
+  margin-bottom: 0.8rem;
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Markdown 渲染：标题、列表、引用、链接、代码 */
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4 {
+  margin: 1.1rem 0 0.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.message-content h1 { font-size: 1.4em; }
+.message-content h2 { font-size: 1.25em; }
+.message-content h3 { font-size: 1.1em; }
+.message-content h4 { font-size: 1em; }
+.message-content > :first-child { margin-top: 0; }
+
+.message-content ul,
+.message-content ol {
+  margin: 0.5rem 0 0.9rem;
+  padding-left: 1.5rem;
+}
+.message-content ul { list-style: disc; }
+.message-content ol { list-style: decimal; }
+.message-content li { margin: 0.25rem 0; }
+.message-content li > p { margin-bottom: 0.4rem; }
+.message-content li::marker { color: #6b6b6b; }
+
+.message-content blockquote {
+  margin: 0.8rem 0;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 3px solid #d9d9d9;
+  color: #555;
+}
+
+.message-content a {
+  color: #2967d6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.message-content hr {
+  margin: 1.2rem 0;
+  border: 0;
+  border-top: 1px solid #ececec;
+}
+
+.message-content strong { font-weight: 600; }
+
+/* 行内代码 */
+.message-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9em;
+}
+.message-content :not(pre) > code {
+  padding: 0.14em 0.4em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  white-space: break-spaces;
+}
+
+/* 代码块 */
+.message-content pre {
+  margin: 0.8rem 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4f4f4;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.message-content pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* 表格：圆角外框 + 浅灰表头 + 横向分隔线（仿 ChatGPT） */
+.message-content .md-table-wrap {
+  margin: 0.9rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  background: #fff;
+}
+.message-content .md-table-wrap:last-child { margin-bottom: 0; }
+.message-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+.message-content thead { background: #f9f9f9; }
+.message-content th,
+.message-content td {
+  padding: 10px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid #ececec;
+  min-width: 72px;
+}
+.message-content th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.message-content tbody tr:last-child td { border-bottom: none; }
+.message-content td code { white-space: nowrap; }
+
+/* 对话主滚动区：细滚动条贴在最右边缘，右侧目录刻度线排在它左边 */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.38);
+  background-clip: content-box;
+}
+
+/* 右侧对话目录：更细的滚动条 */
+.outline-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.outline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border: 0;
+  background-clip: border-box;
+}
